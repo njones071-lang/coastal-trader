@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: coastal-trader-paper
+    runtime: docker
+    plan: starter
+    healthCheckPath: /_stcore/health
+    disk:
+      name: coastal-trader-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DB_PATH
+        value: /var/data/coastal_trader.db
+      - key: APP_PASSWORD
+        sync: false
